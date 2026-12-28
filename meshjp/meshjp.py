@@ -216,12 +216,12 @@ def mesh_polygon(mesh):
     List of shapely.geometry.Polygon if mesh is a sequence.
     """
     mesh = np.array(mesh).astype(np.int64)
+    if mesh.size == 0:
+        return []
     coords = mesh_coord(mesh)
-    rects = [shapely.geometry.box(*c) for c in zip(*coords)]
-    if len(rects) == 1:
-        return rects[0]
-    else:
-        return rects
+    if mesh.ndim == 0:
+        return shapely.geometry.box(*coords)
+    return [shapely.geometry.box(*c) for c in zip(*coords)]
 
 
 def mesh_cover(g, level, rectonly=False):
